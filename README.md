@@ -27,6 +27,10 @@ the longest target-supported path. If verification stops at a mismatch, the
 recovery module can accept an alternative sibling only when the evolving
 recovery memory and target logits both support it.
 
+![Examples of scored sibling branches left unused by exact matching](assets/retree_near_misses.png)
+
+![Request-local path guidance and candidate allocation](assets/retree_path_guidance.png)
+
 In the benchmark logs, the full ReTree configuration is:
 
 ```bash
@@ -62,6 +66,8 @@ HumanEval, MBPP, LiveCodeBench, and MT-Bench. All tree methods use a 16-node
 budget, and DFlash uses block size 16.
 
 ![Main low-budget results](assets/results.png)
+
+![Task-level speedup and accepted length for Qwen3-4B at temperature 0](assets/retree_benchmark_overview.png)
 
 ## Budget Sweep
 

@@ -60,10 +60,13 @@ offline-prior-only ablation.
 
 ## Results
 
-The table below reproduces Table 1 from the paper. It reports Qwen3-4B and
-Qwen3-8B results at temperatures 0.0 and 1.0 over GSM8K, MATH-500, AIME25,
-HumanEval, MBPP, LiveCodeBench, and MT-Bench. All tree methods use a 16-node
-budget, and DFlash uses block size 16.
+The table below reproduces the NVIDIA H100 results from Table 1 of the paper.
+It reports Qwen3-4B and Qwen3-8B results at temperatures 0.0 and 1.0 over
+GSM8K, MATH-500, AIME25, HumanEval, MBPP, LiveCodeBench, and MT-Bench. All
+tree methods use a 16-node budget, and DFlash uses block size 16. Each cell
+shows decoding speedup over autoregressive decoding and mean accepted length
+per verification round. Decode timing excludes target prompt prefill and the
+initial draft stage for speculative methods.
 
 ![Main low-budget results](assets/results.png)
 
@@ -73,11 +76,13 @@ budget, and DFlash uses block size 16.
 
 ![Budget sweep](assets/retree_budget_sweep.png)
 
-The Qwen3-4B sweep compares DDTree, DominoTree, and ReTree over tree budgets
-16, 32, 64, 128, and 256. ReTree improves throughput in the low-budget regime
-while keeping construction latency close to DDTree.
+The Qwen3-4B sweep on NVIDIA H100 compares DDTree, DominoTree, and ReTree
+over tree budgets 16, 32, 64, 128, and 256. ReTree leads both baselines in
+decoding speedup at both temperatures across the tested budgets. The lower
+panels show pre-verification latency per round and the same cost per accepted
+token.
 
-Full numeric values are in `assets/qwen3_4b_budget_sweep.csv`.
+Full numeric values are in [the budget-sweep CSV](assets/qwen3_4b_budget_sweep.csv).
 
 ## Recovery Statistics
 
